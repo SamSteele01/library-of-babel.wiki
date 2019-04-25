@@ -1,6 +1,6 @@
 ### Usage flow
 
-When <Purchase /> renders get web3. If available from MetaMask or the browser use it. If not, use Fortmatic.
+When Purchase renders get web3. If available from MetaMask or the browser use it. If not, use Fortmatic.
 
 If MetaMask use the enable() function.
 
