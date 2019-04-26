@@ -52,6 +52,10 @@ To do this the server checks the contract(eth_address, label) => {true}, and che
 
 Bob.join_policy(alice_signing_pubkey, label)
 
-get content from IPFS
+get content from IPFS => data_source
 
-Bob.retrieve(
+Bob.retrieve(label, message_kit, data_source, alice_verifying_key) - from NuCypher code
+
+Bob.retrieve(label, message_kit, data_source, datasource_signing_pubkey, alice_verifying_key, policy_encrypting_pubkey) - from NuCypher docs
+
+not sure which is correct
