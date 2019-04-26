@@ -16,14 +16,42 @@ nucypher ursula run --dev --federated-only --network devnet --teacher-uri 18.222
 
 open a tab in the browser `https://127.0.0.1:10151/status`
 
-### Steps
+## Steps
 
-content uploader ( Alice[n] ) creates an account. see `/examples/heartbeat_demo/alicia.py` Should save config to a db.
+### Upload
 
-Alice[n] can then upload content. Each upload creates a label, then a pubkey, then encrypts the content ( Enrico ) and uploads it to the storage ( AWS, IPFS, Swarm, ... )
+Input label and optionally hash. Upload content file and convert to buffer.
 
-A buyer ( Bob ) also needs keys. Should require an account. Could also create at purchasing. 
+Alice.derive_policy_pubkey(label[_hash]) => policy_encrypting_pubkey  one label per content item.
 
-F.E. 'purchase' -> metamask or fortmatic -> writes to contract state and returns tx. UI changes.
+content Uploader creates an account. Should save eth address to a db.
 
-F.E. 'download' { buyer_pubkey, contentID } -> server checks the contract then pulls Alice[n] policy, 
+An Uploader can then upload content. Each upload requires a label, that returns a pubkey, then encrypts the content ( Enrico(policy_pubkey) ) and uploads it to the storage ( AWS, IPFS, Swarm, ... ) 
+
+IPFS.add(encoded_data) => IPFS_hash 
+
+Input price in Eth. ( Could later take input as USD and convert, or use Oracle in contract )
+
+IPFS_hash, label, eth_address, price, and timestamp should be sent to the server and stored in the DB.
+
+IPFS_hash, label, eth_address, and price should be sent to the contract.
+
+
+
+### Purchase and Download
+
+A buyer ( Bob ) also needs keys. UmbralPrivateKey.gen_key() x 2 = [ encrypting, signing ]
+
+Check db with eth address and gen_key if none found. Save to db. Return to FE just for demo display
+
+Purchase button sends { value: price } to contract function. This maps msg.sender to label and returns tx.
+
+Tx to the FE fires requestPolicyFromServer(eth_address, label) => returns { treasure_map, policy_encrypting_pubkey, alice_signing_pubkey, label } 
+
+To do this the server checks the contract(eth_address, label) => {true}, and checks the DB(eth_address) => { encrypting_key, signing_key }, then sends Alice.grant(encrypting_key, signing_key, label, m, n, exp_date) => returns request to FE.
+
+Bob.join_policy(alice_signing_pubkey, label)
+
+get content from IPFS
+
+Bob.retrieve(
