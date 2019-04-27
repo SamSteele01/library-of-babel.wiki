@@ -24,11 +24,13 @@ Input label and optionally hash. Upload content file and convert to buffer.
 
 Alice.derive_policy_pubkey(label[_hash]) => policy_encrypting_pubkey  one label per content item.
 
-content Uploader creates an account. Should save eth address to a db.
+content Uploader creates an account - save eth address to a db.
 
-An Uploader can then upload content. Each upload requires a label, that returns a pubkey, then encrypts the content ( Enrico(policy_pubkey) ) and uploads it to the storage ( AWS, IPFS, Swarm, ... ) 
+An Uploader can then upload content to the FE, which sends to the server and then encrypts the content. Enrico(policy_pubkey, message) => { message_kit, signature } 
 
-IPFS.add(encoded_data) => IPFS_hash 
+upload it to the storage ( AWS, IPFS, Swarm, ... ) 
+
+IPFS.add(message_kit) => IPFS_hash 
 
 Input price in Eth. ( Could later take input as USD and convert, or use Oracle in contract )
 
@@ -50,12 +52,13 @@ Tx to the FE fires requestPolicyFromServer(eth_address, label) => returns { trea
 
 To do this the server checks the contract(eth_address, label) => {true}, and checks the DB(eth_address) => { encrypting_key, signing_key }, then sends Alice.grant(encrypting_key, signing_key, label, m, n, exp_date) => returns request to FE.
 
-Bob.join_policy(alice_signing_pubkey, label)
+Bob.join_policy(alice_signing_pubkey, label) - needed?
 
 get content from IPFS => data_source
 
 Bob.retrieve(label, message_kit, data_source, alice_verifying_key) - from NuCypher code
 
-Bob.retrieve(label, message_kit, data_source, datasource_signing_pubkey, alice_verifying_key, policy_encrypting_pubkey) - from NuCypher docs
+* signature = datasource_signing_pubkey
+Bob.retrieve(label, message_kit, datasource_signing_pubkey, alice_signing_pubkey, policy_encrypting_pubkey) - from NuCypher docs
 
 not sure which is correct
