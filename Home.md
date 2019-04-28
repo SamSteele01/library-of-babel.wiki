@@ -1,3 +1,6 @@
+Use case discussed here:
+https://ethereum.stackexchange.com/questions/43381/ipfs-conditional-access-control-through-ethereum-smart-contracts?rq=1
+
 Flow:
 User visits site. ( list of books to download )
 checkout of a book prompts MetaMask login or fortmatic ( which later prompts wyre )
